@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Healing Paws & Safer Streets</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --plum: #5b3a7e;
+    --plum-light: #7c52a5;
+    --plum-dark: #3d2559;
+    --amber: #e8a838;
+    --cream: #faf8f4;
+    --charcoal: #1e1a26;
+    --gray: #6b6478;
+    --light-gray: #f0edf5;
+    --white: #ffffff;
+    --success: #3aad6e;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--charcoal); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(250,248,244,0.93); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(91,58,126,0.12);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%; height: 68px;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--plum); text-decoration: none; }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--gray); font-size: 0.88rem; font-weight: 500; transition: color .2s; }
+  .nav-links a:hover { color: var(--plum); }
+  .nav-cta { background: var(--plum); color: #fff; border: none; padding: 10px 22px; border-radius: 50px; font-size: 0.88rem; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: background .2s; }
+  .nav-cta:hover { background: var(--plum-dark); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--plum); border-radius: 2px; }
+  .mobile-nav { display: none; position: fixed; top: 68px; left: 0; right: 0; z-index: 99; background: var(--cream); border-bottom: 1px solid rgba(91,58,126,0.1); padding: 20px 5%; flex-direction: column; gap: 16px; }
+  .mobile-nav.open { display: flex; }
+  .mobile-nav a { text-decoration: none; color: var(--gray); font-weight: 500; padding: 6px 0; border-bottom: 1px solid rgba(91,58,126,0.08); }
+
+  /* HERO */
+  #hero { min-height: 100vh; display: flex; align-items: center; padding: 100px 5% 60px; position: relative; background: linear-gradient(135deg, #f5f0fc 0%, var(--cream) 60%, #fef9ee 100%); overflow: hidden; }
+  .hero-blob { position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.22; pointer-events: none; }
+  .blob1 { width: 420px; height: 420px; background: var(--plum); top: -80px; left: -80px; }
+  .blob2 { width: 300px; height: 300px; background: var(--amber); bottom: 0; right: 5%; }
+  .hero-content { max-width: 560px; z-index: 1; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(91,58,126,0.1); color: var(--plum); padding: 6px 16px; border-radius: 50px; font-size: 0.78rem; font-weight: 600; margin-bottom: 24px; letter-spacing: 0.5px; animation: fadeUp .6s ease both; }
+  .hero-badge .dot { width: 7px; height: 7px; background: var(--plum); border-radius: 50%; animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1.12; color: var(--charcoal); margin-bottom: 20px; animation: fadeUp .7s .1s ease both; }
+  h1 span { color: var(--plum); }
+  .hero-sub { font-size: 1rem; color: var(--gray); line-height: 1.75; margin-bottom: 36px; animation: fadeUp .7s .2s ease both; }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; animation: fadeUp .7s .3s ease both; }
+  .btn-primary { background: var(--plum); color: #fff; border: none; padding: 14px 28px; border-radius: 50px; font-size: 0.93rem; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: background .2s, transform .15s, box-shadow .2s; box-shadow: 0 4px 18px rgba(91,58,126,0.3); }
+  .btn-primary:hover { background: var(--plum-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(91,58,126,0.38); }
+  .btn-secondary { background: transparent; color: var(--plum); border: 2px solid var(--plum); padding: 13px 26px; border-radius: 50px; font-size: 0.93rem; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: .2s; }
+  .btn-secondary:hover { background: var(--plum); color: #fff; }
+  .hero-stats { display: flex; gap: 36px; margin-top: 48px; animation: fadeUp .7s .4s ease both; }
+  .stat { display: flex; flex-direction: column; gap: 2px; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 1.9rem; color: var(--plum); font-weight: 900; }
+  .stat-label { font-size: 0.76rem; color: var(--gray); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 500; }
+  .hero-visual { position: absolute; right: 3%; top: 50%; transform: translateY(-50%); width: 42%; max-width: 520px; z-index: 1; animation: fadeRight .8s .2s ease both; }
+  .hero-visual img { width: 100%; border-radius: 24px; box-shadow: 0 24px 60px rgba(91,58,126,0.18); }
+  .hero-card { position: absolute; bottom: -20px; left: -30px; background: #fff; border-radius: 16px; padding: 14px 18px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); display: flex; align-items: center; gap: 12px; }
+  .hero-card .card-icon { font-size: 1.8rem; }
+  .hero-card .big { font-size: 1rem; font-weight: 700; color: var(--plum); }
+  .hero-card .small { font-size: 0.7rem; color: var(--gray); }
+  @keyframes fadeUp { from { opacity:0; transform: translateY(24px); } to { opacity:1; transform: none; } }
+  @keyframes fadeRight { from { opacity:0; transform: translateY(-50%) translateX(30px); } to { opacity:1; transform: translateY(-50%) translateX(0); } }
+
+  /* SECTION COMMONS */
+  section { padding: 80px 5%; }
+  .section-label { text-transform: uppercase; letter-spacing: 1.5px; font-size: 0.74rem; font-weight: 600; color: var(--plum); margin-bottom: 12px; }
+  h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.9rem, 4vw, 2.7rem); color: var(--charcoal); line-height: 1.2; margin-bottom: 14px; }
+  .section-desc { font-size: 0.97rem; color: var(--gray); line-height: 1.75; max-width: 600px; margin-bottom: 48px; }
+  .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+  /* PROBLEMS */
+  #problems { background: var(--charcoal); }
+  #problems h2, #problems .section-label { color: #fff; }
+  #problems .section-desc { color: rgba(255,255,255,0.55); }
+  .problem-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 28px; transition: transform .3s, background .3s; position: relative; overflow: hidden; }
+  .problem-card:hover { transform: translateY(-5px); background: rgba(255,255,255,0.1); }
+  .problem-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--plum-light); border-radius: 20px 20px 0 0; }
+  .problem-icon { font-size: 2.2rem; margin-bottom: 14px; }
+  .problem-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #fff; margin-bottom: 8px; }
+  .problem-card p { font-size: 0.86rem; color: rgba(255,255,255,0.5); line-height: 1.7; }
+
+  /* SOLUTIONS */
+  #solutions { background: var(--cream); }
+  .solution-card { background: #fff; border-radius: 20px; padding: 32px; box-shadow: 0 4px 20px rgba(91,58,126,0.07); border: 1px solid rgba(91,58,126,0.07); transition: transform .3s, box-shadow .3s; }
+  .solution-card:hover { transform: translateY(-5px); box-shadow: 0 12px 36px rgba(91,58,126,0.14); }
+  .solution-icon { width: 52px; height: 52px; border-radius: 14px; background: rgba(91,58,126,0.1); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 18px; }
+  .solution-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--charcoal); margin-bottom: 8px; }
+  .solution-card p { font-size: 0.86rem; color: var(--gray); line-height: 1.7; }
+
+  /* REPORT FORM */
+  #report { background: linear-gradient(135deg, var(--plum-dark) 0%, var(--plum) 100%); position: relative; overflow: hidden; }
+  #report::before { content: ''; position: absolute; width: 500px; height: 500px; border-radius: 50%; background: rgba(255,255,255,0.04); top: -200px; right: -100px; }
+  #report h2, #report .section-label { color: #fff; }
+  #report .section-desc { color: rgba(255,255,255,0.65); }
+  .report-form { background: rgba(255,255,255,0.08); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.15); border-radius: 24px; padding: 36px; max-width: 700px; position: relative; z-index: 1; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+  .form-group { display: flex; flex-direction: column; gap: 7px; }
+  .form-group.full { grid-column: 1/-1; }
+  label { font-size: 0.8rem; font-weight: 600; color: rgba(255,255,255,0.82); letter-spacing: 0.3px; }
+  input, select, textarea { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 11px; padding: 12px 15px; font-size: 0.9rem; color: #fff; font-family: 'DM Sans', sans-serif; outline: none; transition: border-color .2s, background .2s; width: 100%; }
+  input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.32); }
+  input:focus, select:focus, textarea:focus { border-color: rgba(255,255,255,0.55); background: rgba(255,255,255,0.14); }
+  select option { background: var(--plum-dark); color: #fff; }
+  textarea { resize: vertical; min-height: 100px; }
+  .urgency-selector { display: flex; gap: 8px; }
+  .urgency-btn { flex: 1; padding: 9px; border-radius: 9px; border: 2px solid rgba(255,255,255,0.2); background: transparent; color: rgba(255,255,255,0.55); font-family: 'DM Sans', sans-serif; font-size: 0.83rem; font-weight: 600; cursor: pointer; transition: .2s; text-align: center; }
+  .urgency-btn.active { border-color: var(--amber); background: rgba(232,168,56,0.15); color: var(--amber); }
+  .urgency-btn:hover:not(.active) { border-color: rgba(255,255,255,0.45); color: #fff; }
+  .photo-upload { border: 2px dashed rgba(255,255,255,0.22); border-radius: 11px; padding: 24px; text-align: center; cursor: pointer; transition: .2s; position: relative; }
+  .photo-upload:hover { border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.04); }
+  .photo-upload input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+  .upload-icon { font-size: 1.8rem; margin-bottom: 7px; }
+  .upload-text { font-size: 0.85rem; color: rgba(255,255,255,0.55); }
+  .upload-text span { color: var(--amber); font-weight: 600; }
+  #photo-preview { display: none; max-width: 100%; border-radius: 9px; margin-top: 10px; max-height: 180px; object-fit: cover; }
+  .loc-btn { margin-top: 7px; background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.8); border: 1px solid rgba(255,255,255,0.2); padding: 8px 14px; border-radius: 8px; font-size: 0.8rem; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: .2s; }
+  .loc-btn:hover { background: rgba(255,255,255,0.18); }
+  .submit-btn { width: 100%; padding: 15px; background: var(--amber); color: var(--charcoal); border: none; border-radius: 11px; font-size: 0.97rem; font-weight: 700; font-family: 'DM Sans', sans-serif; cursor: pointer; margin-top: 18px; transition: transform .2s, box-shadow .2s; box-shadow: 0 4px 16px rgba(232,168,56,0.35); }
+  .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(232,168,56,0.45); }
+  .form-success { display: none; text-align: center; padding: 60px 36px; }
+  .success-circle { width: 78px; height: 78px; border-radius: 50%; background: rgba(58,173,110,0.18); display: flex; align-items: center; justify-content: center; font-size: 2.4rem; margin: 0 auto 18px; border: 2px solid var(--success); }
+  .form-success h3 { font-family: 'Playfair Display', serif; font-size: 1.7rem; color: #fff; margin-bottom: 10px; }
+  .form-success p { color: rgba(255,255,255,0.65); line-height: 1.7; }
+  .ref-num { display: inline-block; background: rgba(255,255,255,0.1); border-radius: 8px; padding: 6px 16px; font-size: 0.83rem; color: rgba(255,255,255,0.75); margin-top: 14px; letter-spacing: 1px; }
+
+  /* HOW IT WORKS */
+  #how { background: var(--light-gray); }
+  .steps { display: flex; gap: 0; position: relative; }
+  .steps::before { content: ''; position: absolute; top: 36px; left: 5%; right: 5%; height: 2px; background: rgba(91,58,126,0.13); z-index: 0; }
+  .step { flex: 1; text-align: center; position: relative; z-index: 1; padding: 0 14px; opacity: 0; transform: translateY(20px); transition: opacity .5s, transform .5s; }
+  .step.visible { opacity: 1; transform: none; }
+  .step:nth-child(2) { transition-delay: .15s; }
+  .step:nth-child(3) { transition-delay: .3s; }
+  .step:nth-child(4) { transition-delay: .45s; }
+  .step-num { width: 68px; height: 68px; border-radius: 50%; background: var(--plum); color: #fff; font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900; display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; box-shadow: 0 6px 22px rgba(91,58,126,0.35); }
+  .step-icon { font-size: 1.5rem; margin-bottom: 9px; }
+  .step h3 { font-family: 'Playfair Display', serif; font-size: 1.05rem; margin-bottom: 8px; color: var(--charcoal); }
+  .step p { font-size: 0.84rem; color: var(--gray); line-height: 1.6; }
+
+  /* SDG */
+  #sdg { background: #fff; }
+  .sdg-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .sdg-card { border-radius: 20px; padding: 28px 22px; position: relative; overflow: hidden; }
+  .sdg-card.sdg3 { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); }
+  .sdg-card.sdg11 { background: linear-gradient(135deg, #fff3e0, #ffe0b2); }
+  .sdg-card.sdg17 { background: linear-gradient(135deg, #e8eaf6, #c5cae9); }
+  .sdg-num { font-family: 'Playfair Display', serif; font-size: 3.2rem; font-weight: 900; opacity: 0.14; position: absolute; top: 10px; right: 14px; }
+  .sdg-icon { font-size: 2rem; margin-bottom: 12px; }
+  .sdg-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 8px; color: var(--charcoal); }
+  .sdg-card p { font-size: 0.85rem; color: var(--gray); line-height: 1.65; }
+
+  /* IMPACT */
+  #impact { background: var(--cream); }
+  .impact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .impact-stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .impact-stat-card { background: #fff; border-radius: 18px; padding: 26px; box-shadow: 0 4px 18px rgba(91,58,126,0.07); text-align: center; }
+  .impact-stat-card .big-num { font-family: 'Playfair Display', serif; font-size: 2.3rem; font-weight: 900; color: var(--plum); }
+  .impact-stat-card .stat-name { font-size: 0.8rem; color: var(--gray); margin-top: 4px; }
+  .map-placeholder { background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 20px rgba(91,58,126,0.07); height: 340px; position: relative; display: flex; align-items: flex-end; justify-content: center; flex-direction: column; gap: 10px; }
+  .map-bg { position: absolute; inset: 0; background: radial-gradient(circle at 30% 40%, rgba(91,58,126,0.07) 0%, transparent 50%), radial-gradient(circle at 70% 60%, rgba(232,168,56,0.07) 0%, transparent 50%), repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(91,58,126,0.04) 40px), repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(91,58,126,0.04) 40px); }
+  .map-pins { position: absolute; inset: 0; }
+  .pin { position: absolute; width: 16px; height: 16px; border-radius: 50%; background: var(--plum); box-shadow: 0 0 0 4px rgba(91,58,126,0.18); cursor: pointer; transition: transform .2s; }
+  .pin::after { content: attr(data-label); position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); background: var(--charcoal); color: #fff; font-size: 0.68rem; padding: 3px 8px; border-radius: 6px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .pin:hover { transform: scale(1.35); }
+  .pin:hover::after { opacity: 1; }
+  .pin.amber { background: var(--amber); box-shadow: 0 0 0 4px rgba(232,168,56,0.18); }
+  .map-footer { z-index: 1; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; width: 100%; background: rgba(255,255,255,0.85); backdrop-filter: blur(4px); font-size: 0.8rem; color: var(--gray); }
+  .map-legend { display: flex; gap: 16px; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.73rem; color: var(--gray); }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+  /* VOLUNTEER */
+  #volunteer { background: var(--charcoal); }
+  #volunteer h2, #volunteer .section-label { color: #fff; }
+  #volunteer .section-desc { color: rgba(255,255,255,0.55); }
+  .volunteer-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .vol-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; padding: 26px 22px; transition: transform .3s, background .3s; }
+  .vol-card:hover { transform: translateY(-5px); background: rgba(91,58,126,0.28); }
+  .vol-icon { font-size: 1.9rem; margin-bottom: 12px; }
+  .vol-card h3 { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: #fff; margin-bottom: 7px; }
+  .vol-card p { font-size: 0.83rem; color: rgba(255,255,255,0.48); line-height: 1.65; }
+  .vol-badge { display: inline-block; background: rgba(232,168,56,0.13); color: var(--amber); font-size: 0.7rem; font-weight: 600; padding: 3px 10px; border-radius: 50px; margin-top: 12px; border: 1px solid rgba(232,168,56,0.28); }
+  .volunteer-form-wrap { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.11); border-radius: 22px; padding: 36px; margin-top: 36px; max-width: 600px; }
+  .volunteer-form-wrap h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: #fff; margin-bottom: 22px; }
+  .vform-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .vform-grid .full { grid-column: 1/-1; }
+  .checkbox-group { display: flex; flex-direction: column; gap: 9px; }
+  .checkbox-item { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+  .checkbox-item input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--amber); cursor: pointer; }
+  .checkbox-item span { font-size: 0.86rem; color: rgba(255,255,255,0.65); }
+
+  /* FOOTER */
+  footer { background: var(--plum-dark); color: rgba(255,255,255,0.65); padding: 60px 5% 28px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 44px; margin-bottom: 44px; }
+  .footer-brand .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: #fff; margin-bottom: 10px; }
+  .footer-brand p { font-size: 0.85rem; line-height: 1.7; }
+  .footer-col h4 { color: #fff; font-size: 0.88rem; margin-bottom: 14px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .footer-col ul li a { text-decoration: none; color: rgba(255,255,255,0.5); font-size: 0.84rem; transition: color .2s; }
+  .footer-col ul li a:hover { color: var(--amber); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .footer-bottom p { font-size: 0.8rem; }
+  .social-links { display: flex; gap: 12px; margin-top: 16px; }
+  .social-link { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 0.95rem; transition: background .2s; }
+  .social-link:hover { background: var(--amber); }
+
+  /* MODAL */
+  .modal-overlay { display: none; position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.65); backdrop-filter: blur(4px); align-items: center; justify-content: center; }
+  .modal-overlay.open { display: flex; }
+  .modal { background: var(--cream); border-radius: 22px; padding: 44px; max-width: 460px; width: 92%; position: relative; animation: modalIn .3s ease; }
+  @keyframes modalIn { from { opacity:0; transform: scale(.92); } to { opacity:1; transform: scale(1); } }
+  .modal-close { position: absolute; top: 18px; right: 18px; background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--gray); }
+  .modal h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--charcoal); margin-bottom: 10px; }
+  .modal p { color: var(--gray); font-size: 0.88rem; line-height: 1.7; margin-bottom: 22px; }
+  .modal input { background: var(--light-gray); border: 1px solid rgba(91,58,126,0.18); border-radius: 9px; padding: 12px 14px; font-size: 0.88rem; color: var(--charcoal); font-family: 'DM Sans', sans-serif; outline: none; width: 100%; margin-bottom: 12px; }
+  .modal input::placeholder { color: var(--gray); }
+  .donation-amounts { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 16px; }
+  .d-btn { padding: 11px; border-radius: 9px; border: 2px solid rgba(91,58,126,0.18); background: rgba(91,58,126,0.05); cursor: pointer; font-family: 'DM Sans', sans-serif; font-weight: 600; color: var(--plum); font-size: 0.9rem; transition: .2s; }
+  .d-btn:hover, .d-btn.active { background: var(--plum); color: #fff; border-color: var(--plum); }
+
+  /* TOAST */
+  .toast { position: fixed; bottom: 28px; right: 28px; z-index: 300; background: var(--charcoal); color: #fff; padding: 13px 20px; border-radius: 11px; font-size: 0.86rem; display: flex; align-items: center; gap: 10px; box-shadow: 0 8px 32px rgba(0,0,0,0.22); transform: translateY(80px); opacity: 0; transition: transform .3s, opacity .3s; max-width: 310px; }
+  .toast.show { transform: none; opacity: 1; }
+  .toast .toast-icon { font-size: 1.1rem; }
+
+  /* RESPONSIVE */
+  @media (max-width: 960px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero-visual { display: none; }
+    .three-col, .sdg-cards, .volunteer-cards, .impact-grid, .impact-stat-grid, .footer-grid, .vform-grid { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .steps { flex-direction: column; gap: 24px; }
+    .steps::before { display: none; }
+    .hero-stats { gap: 20px; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 60px 4%; }
+    .report-form, .volunteer-form-wrap { padding: 22px; }
+    .nav-cta { display: none; }
+    .modal { padding: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">🐾 Healing Paws</a>
+  <ul class="nav-links">
+    <li><a href="#problems">The Crisis</a></li>
+    <li><a href="#solutions">Solutions</a></li>
+    <li><a href="#report">Report a Dog</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#volunteer">Volunteer</a></li>
+  </ul>
+  <button class="nav-cta" onclick="openModal('donate-modal')">💛 Donate Now</button>
+  <button class="hamburger" onclick="toggleMobileNav()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-nav" id="mobile-nav">
+  <a href="#problems" onclick="closeMobileNav()">The Crisis</a>
+  <a href="#solutions" onclick="closeMobileNav()">Solutions</a>
+  <a href="#report" onclick="closeMobileNav()">Report a Dog</a>
+  <a href="#how" onclick="closeMobileNav()">How It Works</a>
+  <a href="#volunteer" onclick="closeMobileNav()">Volunteer</a>
+  <a href="#" onclick="openModal('donate-modal');closeMobileNav()">💛 Donate Now</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-blob blob1"></div>
+  <div class="hero-blob blob2"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="dot"></span> Community Initiative · India</div>
+    <h1>Healing Paws<br>&amp; <span>Safer Streets</span></h1>
+    <p class="hero-sub">Compassion meets action. We connect communities with animal welfare organisations to rescue, feed, vaccinate and rehome street dogs across India.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="scrollTo('report')">🆘 Report a Dog in Need</button>
+      <button class="btn-secondary" onclick="scrollTo('volunteer')">Join as Volunteer</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num" data-target="3200">0</span><span class="stat-label">Dogs Helped</span></div>
+      <div class="stat"><span class="stat-num" data-target="480">0</span><span class="stat-label">Volunteers</span></div>
+      <div class="stat"><span class="stat-num" data-target="28">0</span><span class="stat-label">Cities</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div style="position:relative">
+      <img src="https://images.unsplash.com/photo-1558929996-da64ba858215?w=600&q=80" alt="Volunteer helping a street dog" onerror="this.style.background='var(--light-gray)';this.alt=''">
+      <div class="hero-card">
+        <span class="card-icon">✅</span>
+        <div>
+          <div class="big">12 rescued today</div>
+          <div class="small">Live responses active</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMS -->
+<section id="problems">
+  <div class="section-label">The Crisis</div>
+  <h2>Problems Faced by Society</h2>
+  <p class="section-desc">Street dogs face life-threatening challenges daily, while communities bear the public health consequences of inaction.</p>
+  <div class="three-col">
+    <div class="problem-card"><div class="problem-icon">🦠</div><h3>Rabies &amp; Disease Risk</h3><p>Unvaccinated street dogs are India's primary source of rabies, causing thousands of preventable deaths and community fear each year.</p></div>
+    <div class="problem-card"><div class="problem-icon">🍽️</div><h3>Malnutrition &amp; Starvation</h3><p>Millions of street dogs scavenge for inadequate food, leading to weakened immunity, disease susceptibility, and drastically shortened lives.</p></div>
+    <div class="problem-card"><div class="problem-icon">💔</div><h3>Abandonment Crisis</h3><p>Financial hardship, relocation, and unwanted litters drive owners to abandon pets, swelling stray populations across urban and rural India.</p></div>
+    <div class="problem-card"><div class="problem-icon">⚠️</div><h3>Overpopulation</h3><p>Without sterilisation programs, stray dog populations double every 18 months, creating unsustainable pressure on resources, safety, and welfare.</p></div>
+    <div class="problem-card"><div class="problem-icon">👶</div><h3>Vulnerable Groups at Risk</h3><p>Children and the elderly are disproportionately affected by dog bites and aggressive encounters due to limited mobility and awareness.</p></div>
+    <div class="problem-card"><div class="problem-icon">🚫</div><h3>Lack of Coordination</h3><p>Animal welfare efforts are fragmented across NGOs, municipalities, and volunteers — with no unified platform to coordinate a rapid response.</p></div>
+  </div>
+</section>
+
+<!-- SOLUTIONS -->
+<section id="solutions">
+  <div class="section-label">Our Approach</div>
+  <h2>Humane Solutions That Work</h2>
+  <p class="section-desc">We address root causes through evidence-based, compassionate interventions backed by veterinary science and community action.</p>
+  <div class="three-col">
+    <div class="solution-card"><div class="solution-icon">🍲</div><h3>Community Feeding Stations</h3><p>Strategically placed feeding points with balanced nutrition, managed by local volunteers and restaurant food donation partnerships.</p></div>
+    <div class="solution-card"><div class="solution-icon">💉</div><h3>Mass Vaccination Drives</h3><p>Regular anti-rabies vaccination camps with veterinary colleges and municipalities, making vaccines accessible to every street dog.</p></div>
+    <div class="solution-card"><div class="solution-icon">✂️</div><h3>Sterilisation (ABC)</h3><p>Animal Birth Control programs humanely sterilise street dogs to reduce overpopulation, lower aggression, and create healthier communities.</p></div>
+    <div class="solution-card"><div class="solution-icon">🏠</div><h3>Rehoming &amp; Adoption</h3><p>We match recovered street dogs with loving families through thorough screening, reducing shelter overcrowding and giving dogs a forever home.</p></div>
+    <div class="solution-card"><div class="solution-icon">📚</div><h3>Community Education</h3><p>School programs and community workshops building empathy, teaching safe dog interaction, and encouraging responsible pet ownership.</p></div>
+    <div class="solution-card"><div class="solution-icon">📱</div><h3>The Healing Paws App</h3><p>Our reporting platform connects citizens with nearby volunteers in real time — photograph, locate, describe, and get help dispatched in minutes.</p></div>
+  </div>
+</section>
+
+<!-- REPORT -->
+<section id="report">
+  <div class="section-label">Take Action Now</div>
+  <h2>Report a Dog in Need</h2>
+  <p class="section-desc">Spotted an injured, sick, or distressed dog? Fill in the form below and our volunteer network will respond as quickly as possible.</p>
+  <div class="report-form" id="report-form-wrap">
+    <div class="form-grid">
+      <div class="form-group"><label>Your Name *</label><input type="text" id="r-name" placeholder="Full name"></div>
+      <div class="form-group"><label>Phone Number *</label><input type="tel" id="r-phone" placeholder="+91 XXXXX XXXXX"></div>
+      <div class="form-group full">
+        <label>Location / Address *</label>
+        <input type="text" id="r-location" placeholder="Landmark, street, city...">
+        <button class="loc-btn" onclick="getLocation()">📍 Use My Current Location</button>
+      </div>
+      <div class="form-group">
+        <label>Type of Issue *</label>
+        <select id="r-issue">
+          <option value="">Select issue...</option>
+          <option>Injured / Wounded</option>
+          <option>Sick / Diseased</option>
+          <option>Malnourished / Starving</option>
+          <option>Aggressive / Possibly Rabid</option>
+          <option>Abandoned Litter / Puppies</option>
+          <option>Dog Bite Incident</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Urgency Level</label>
+        <div class="urgency-selector">
+          <button class="urgency-btn active" onclick="setUrgency(this,'low')">Low</button>
+          <button class="urgency-btn" onclick="setUrgency(this,'medium')">Medium</button>
+          <button class="urgency-btn" onclick="setUrgency(this,'high')">High 🆘</button>
+        </div>
+        <input type="hidden" id="r-urgency" value="low">
+      </div>
+      <div class="form-group full">
+        <label>Describe the Situation</label>
+        <textarea id="r-desc" placeholder="Describe the dog's condition, behaviour, approximate number of dogs, and any details that could help our volunteers..."></textarea>
+      </div>
+      <div class="form-group full">
+        <label>Upload a Photo (optional)</label>
+        <div class="photo-upload">
+          <input type="file" accept="image/*" onchange="previewPhoto(event)">
+          <div class="upload-icon">📷</div>
+          <div class="upload-text">Tap to take photo or <span>browse files</span></div>
+          <img id="photo-preview" src="" alt="Preview">
+        </div>
+      </div>
+    </div>
+    <button class="submit-btn" onclick="submitReport()">🐾 Submit Report — Get Help Dispatched</button>
+  </div>
+  <div class="form-success" id="form-success">
+    <div class="success-circle">✅</div>
+    <h3>Report Received!</h3>
+    <p>Your report has been logged and we're alerting nearby volunteers right now. You'll receive a call from our team within 30 minutes.</p>
+    <div class="ref-num" id="ref-num">REF: HP-000000</div>
+    <br><br>
+    <button class="btn-primary" onclick="resetForm()">Submit Another Report</button>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-label">Simple Process</div>
+  <h2>How the App Works</h2>
+  <p class="section-desc">Four simple steps connect a dog in distress with help — taking less than two minutes of your time.</p>
+  <div class="steps" id="steps-container">
+    <div class="step"><div class="step-icon">📸</div><div class="step-num">1</div><h3>Report</h3><p>Photograph the dog and fill in the quick form with the location and type of issue observed.</p></div>
+    <div class="step"><div class="step-icon">📍</div><div class="step-num">2</div><h3>Locate</h3><p>Our system instantly maps the location and identifies the nearest available volunteers and vet partners.</p></div>
+    <div class="step"><div class="step-icon">🤝</div><div class="step-num">3</div><h3>Connect</h3><p>A trained volunteer is notified and dispatched. You receive a confirmation with their contact details.</p></div>
+    <div class="step"><div class="step-icon">❤️</div><div class="step-num">4</div><h3>Resolve</h3><p>The dog receives care — feeding, first aid, vaccination or rehoming — and you get a status update.</p></div>
+  </div>
+</section>
+
+<!-- SDG -->
+<section id="sdg">
+  <div class="section-label">United Nations SDGs</div>
+  <h2>Aligned with Global Goals</h2>
+  <p class="section-desc">Our work directly contributes to three UN Sustainable Development Goals, connecting local compassion with global commitments.</p>
+  <div class="sdg-cards">
+    <div class="sdg-card sdg3"><div class="sdg-num">3</div><div class="sdg-icon">💚</div><h3>SDG 3 — Good Health</h3><p>Mass vaccination and sterilisation programs directly reduce rabies transmission, protecting both animals and humans across communities.</p></div>
+    <div class="sdg-card sdg11"><div class="sdg-num">11</div><div class="sdg-icon">🏙️</div><h3>SDG 11 — Sustainable Cities</h3><p>Managed street dog populations, feeding stations, and community education create cities where humans and animals coexist safely.</p></div>
+    <div class="sdg-card sdg17"><div class="sdg-num">17</div><div class="sdg-icon">🤲</div><h3>SDG 17 — Partnerships</h3><p>Our platform bridges citizens, NGOs, vet colleges, municipalities, and businesses — a true multi-stakeholder model for sustained impact.</p></div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact">
+  <div class="section-label">Our Impact</div>
+  <h2>Real Numbers, Real Change</h2>
+  <p class="section-desc">Every report submitted, every volunteer deployed, and every dog helped brings us closer to safer streets for all.</p>
+  <div class="impact-grid">
+    <div class="impact-stat-grid">
+      <div class="impact-stat-card"><div class="big-num">3,200+</div><div class="stat-name">🐾 Dogs Rescued</div></div>
+      <div class="impact-stat-card"><div class="big-num">8,400+</div><div class="stat-name">💉 Vaccines Given</div></div>
+      <div class="impact-stat-card"><div class="big-num">1,150+</div><div class="stat-name">✂️ Dogs Sterilised</div></div>
+      <div class="impact-stat-card"><div class="big-num">480+</div><div class="stat-name">🙌 Active Volunteers</div></div>
+      <div class="impact-stat-card"><div class="big-num">620+</div><div class="stat-name">🏠 Dogs Rehomed</div></div>
+      <div class="impact-stat-card"><div class="big-num">28</div><div class="stat-name">🗺️ Cities Covered</div></div>
+    </div>
+    <div class="map-placeholder">
+      <div class="map-bg"></div>
+      <div class="map-pins">
+        <div class="pin" style="top:28%;left:35%" data-label="Delhi – 420 dogs"></div>
+        <div class="pin amber" style="top:57%;left:24%" data-label="Mumbai – 380 dogs"></div>
+        <div class="pin" style="top:72%;left:54%" data-label="Bengaluru – 310 dogs"></div>
+        <div class="pin amber" style="top:23%;left:62%" data-label="Kolkata – 280 dogs"></div>
+        <div class="pin" style="top:47%;left:44%" data-label="Hyderabad – 250 dogs"></div>
+        <div class="pin amber" style="top:63%;left:37%" data-label="Pune – 195 dogs"></div>
+        <div class="pin" style="top:19%;left:47%" data-label="Lucknow – 160 dogs"></div>
+        <div class="pin amber" style="top:77%;left:63%" data-label="Chennai – 205 dogs"></div>
+      </div>
+      <div class="map-footer">
+        <span>🗺️ Response Network Across India</span>
+        <div class="map-legend">
+          <div class="legend-item"><div class="legend-dot" style="background:var(--plum)"></div>Primary Hub</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--amber)"></div>Partner City</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VOLUNTEER -->
+<section id="volunteer">
+  <div class="section-label">Join the Movement</div>
+  <h2>Become a Volunteer</h2>
+  <p class="section-desc">No matter your skills or availability — there's a role for you in the Healing Paws network.</p>
+  <div class="volunteer-cards">
+    <div class="vol-card"><div class="vol-icon">🚗</div><h3>Field Responder</h3><p>Respond to reports in your area, provide first aid, transport dogs to vets, and manage feeding stations.</p><div class="vol-badge">Urgent Need</div></div>
+    <div class="vol-card"><div class="vol-icon">🏥</div><h3>Vet / Vet Student</h3><p>Provide medical expertise at vaccination camps, ABC operations, and injury treatment drives.</p><div class="vol-badge">High Impact</div></div>
+    <div class="vol-card"><div class="vol-icon">📣</div><h3>Awareness Campaigner</h3><p>Run school programs, manage social media, design campaigns, and recruit volunteers in your community.</p><div class="vol-badge">Open Spots</div></div>
+    <div class="vol-card"><div class="vol-icon">🏠</div><h3>Foster Parent</h3><p>Provide temporary housing for recovering dogs before they're matched with a permanent adoptive family.</p><div class="vol-badge">Always Needed</div></div>
+    <div class="vol-card"><div class="vol-icon">💻</div><h3>Tech Volunteer</h3><p>Help build and maintain our reporting platform, app, data systems, and digital tools that power our network.</p><div class="vol-badge">Open Spots</div></div>
+    <div class="vol-card"><div class="vol-icon">🍲</div><h3>Feeding Coordinator</h3><p>Organise regular feeding rounds at community stations, coordinate food donations, and track nutrition data.</p><div class="vol-badge">Urgent Need</div></div>
+  </div>
+  <div class="volunteer-form-wrap" id="vol-form-wrap">
+    <h3>Register as a Volunteer</h3>
+    <div class="vform-grid">
+      <div class="form-group"><label>Full Name *</label><input type="text" id="v-name" placeholder="Your name"></div>
+      <div class="form-group"><label>Phone / WhatsApp *</label><input type="tel" id="v-phone" placeholder="+91 XXXXX XXXXX"></div>
+      <div class="form-group"><label>Email</label><input type="email" id="v-email" placeholder="you@email.com"></div>
+      <div class="form-group"><label>City *</label><input type="text" id="v-city" placeholder="Your city"></div>
+      <div class="form-group full">
+        <label>Roles (select all that apply) *</label>
+        <div class="checkbox-group">
+          <label class="checkbox-item"><input type="checkbox" value="field"><span>🚗 Field Responder</span></label>
+          <label class="checkbox-item"><input type="checkbox" value="vet"><span>🏥 Vet / Vet Student</span></label>
+          <label class="checkbox-item"><input type="checkbox" value="awareness"><span>📣 Awareness Campaigner</span></label>
+          <label class="checkbox-item"><input type="checkbox" value="foster"><span>🏠 Foster Parent</span></label>
+          <label class="checkbox-item"><input type="checkbox" value="tech"><span>💻 Tech Volunteer</span></label>
+          <label class="checkbox-item"><input type="checkbox" value="feeding"><span>🍲 Feeding Coordinator</span></label>
+        </div>
+      </div>
+    </div>
+    <button class="submit-btn" onclick="submitVolunteer()" style="margin-top:20px">🐾 Join the Network</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">🐾 Healing Paws</div>
+      <p>A community initiative connecting compassion with action for street dogs across India. Together for safer streets and healthier dogs.</p>
+      <div class="social-links">
+        <a class="social-link" href="#" title="Facebook">📘</a>
+        <a class="social-link" href="#" title="Instagram">📸</a>
+        <a class="social-link" href="#" title="Twitter">🐦</a>
+        <a class="social-link" href="#" title="YouTube">▶️</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Initiative</h4>
+      <ul>
+        <li><a href="#problems">The Crisis</a></li>
+        <li><a href="#solutions">Solutions</a></li>
+        <li><a href="#impact">Our Impact</a></li>
+        <li><a href="#sdg">SDG Goals</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Get Involved</h4>
+      <ul>
+        <li><a href="#report">Report a Dog</a></li>
+        <li><a href="#volunteer">Volunteer</a></li>
+        <li><a href="#" onclick="openModal('donate-modal')">Donate</a></li>
+        <li><a href="#">Adopt a Dog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+918007297435">📞 +91-800-PAWS-HELP</a></li>
+        <li><a href="mailto:hello@healingpaws.org">✉️ hello@healingpaws.org</a></li>
+        <li><a href="#">🌐 www.healingpaws.org</a></li>
+        <li><a href="#">📍 Pan-India Network</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Healing Paws & Safer Streets. Made with ❤️ for every street dog in India.</p>
+    <p>@healingpaws · Together for Safer Streets & Healthier Dogs</p>
+  </div>
+</footer>
+
+<!-- DONATE MODAL -->
+<div class="modal-overlay" id="donate-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('donate-modal')">✕</button>
+    <h3>💛 Support Healing Paws</h3>
+    <p>Your donation funds vaccinations, sterilisations, feeding programs, and emergency rescues. Every rupee makes a real difference.</p>
+    <div class="donation-amounts">
+      <button class="d-btn" onclick="setDonation(this,'200')">₹200</button>
+      <button class="d-btn" onclick="setDonation(this,'500')">₹500</button>
+      <button class="d-btn" onclick="setDonation(this,'1000')">₹1,000</button>
+      <button class="d-btn" onclick="setDonation(this,'custom')">Custom ₹</button>
+    </div>
+    <input type="number" id="donate-amount" placeholder="Enter amount in ₹" min="1">
+    <input type="text" id="donor-name" placeholder="Your name (optional)">
+    <button class="btn-primary" style="width:100%;border-radius:9px" onclick="processDonation()">Donate Now 🐾</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon">✅</span>
+  <span id="toast-msg">Action completed!</span>
+</div>
+
+<script>
+  // Counter animation
+  function animateCounters() {
+    document.querySelectorAll('[data-target]').forEach(el => {
+      const target = parseInt(el.dataset.target);
+      let current = 0;
+      const step = Math.ceil(target / 55);
+      const timer = setInterval(() => {
+        current = Math.min(current + step, target);
+        el.textContent = current.toLocaleString();
+        if (current >= target) clearInterval(timer);
+      }, 22);
+    });
+  }
+  setTimeout(animateCounters, 500);
+
+  // Scroll step animations
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.step').forEach(el => observer.observe(el));
+
+  // Nav helpers
+  function scrollTo(id) { document.getElementById(id).scrollIntoView({ behavior: 'smooth' }); }
+  function toggleMobileNav() { document.getElementById('mobile-nav').classList.toggle('open'); }
+  function closeMobileNav() { document.getElementById('mobile-nav').classList.remove('open'); }
+
+  // Urgency
+  function setUrgency(btn, val) {
+    document.querySelectorAll('.urgency-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('r-urgency').value = val;
+  }
+
+  // Photo preview
+  function previewPhoto(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = document.getElementById('photo-preview');
+      img.src = ev.target.result;
+      img.style.display = 'block';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // Geolocation
+  function getLocation() {
+    if (!navigator.geolocation) { showToast('Geolocation not supported.', '⚠️'); return; }
+    showToast('Fetching your location...', '📍');
+    navigator.geolocation.getCurrentPosition(
+      pos => {
+        document.getElementById('r-location').value = `Lat: ${pos.coords.latitude.toFixed(5)}, Lng: ${pos.coords.longitude.toFixed(5)}`;
+        showToast('Location added!', '✅');
+      },
+      () => showToast('Could not fetch location. Please enter manually.', '⚠️')
+    );
+  }
+
+  // Submit report
+  function submitReport() {
+    const name = document.getElementById('r-name').value.trim();
+    const phone = document.getElementById('r-phone').value.trim();
+    const loc = document.getElementById('r-location').value.trim();
+    const issue = document.getElementById('r-issue').value;
+    if (!name || !phone || !loc || !issue) { showToast('Please fill in all required fields.', '⚠️'); return; }
+    const ref = 'HP-' + Math.floor(100000 + Math.random() * 900000);
+    document.getElementById('ref-num').textContent = 'REF: ' + ref;
+    document.getElementById('report-form-wrap').style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+    showToast('Report submitted! Volunteers alerted.', '✅');
+  }
+
+  function resetForm() {
+    document.getElementById('report-form-wrap').style.display = 'block';
+    document.getElementById('form-success').style.display = 'none';
+    ['r-name','r-phone','r-location','r-desc'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('r-issue').value = '';
+    document.getElementById('photo-preview').style.display = 'none';
+    setUrgency(document.querySelector('.urgency-btn'), 'low');
+  }
+
+  // Submit volunteer
+  function submitVolunteer() {
+    const name = document.getElementById('v-name').value.trim();
+    const phone = document.getElementById('v-phone').value.trim();
+    const city = document.getElementById('v-city').value.trim();
+    const roles = Array.from(document.querySelectorAll('#vol-form-wrap input[type=checkbox]:checked')).map(c => c.value);
+    if (!name || !phone || !city) { showToast('Please fill in name, phone and city.', '⚠️'); return; }
+    if (roles.length === 0) { showToast('Please select at least one role.', '⚠️'); return; }
+    showToast(`Welcome, ${name}! We'll be in touch soon. 🐾`, '🎉');
+    ['v-name','v-phone','v-email','v-city'].forEach(id => document.getElementById(id).value = '');
+    document.querySelectorAll('#vol-form-wrap input[type=checkbox]').forEach(c => c.checked = false);
+  }
+
+  // Donation
+  function setDonation(btn, val) {
+    document.querySelectorAll('.d-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const input = document.getElementById('donate-amount');
+    if (val === 'custom') { input.value = ''; input.focus(); }
+    else input.value = val;
+  }
+
+  function processDonation() {
+    const amt = parseInt(document.getElementById('donate-amount').value);
+    if (!amt || amt < 1) { showToast('Please enter a valid amount.', '⚠️'); return; }
+    closeModal('donate-modal');
+    document.getElementById('donate-amount').value = '';
+    document.getElementById('donor-name').value = '';
+    document.querySelectorAll('.d-btn').forEach(b => b.classList.remove('active'));
+    showToast(`Thank you for donating ₹${amt.toLocaleString()}! 💛`, '💛');
+  }
+
+  // Modal
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+  document.querySelectorAll('.modal-overlay').forEach(m => {
+    m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
+  });
+
+  // Toast
+  function showToast(msg, icon = '✅') {
+    const t = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    t.querySelector('.toast-icon').textContent = icon;
+    t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove('show'), 3500);
+  }
+</script>
+</body>
+</html>
